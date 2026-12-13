@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { PAGE_TO_PATH } from '../lib/routes.js';
+import { matchesInjury } from '../lib/injury-search.js';
+import { PAGE_TO_PATH, pageToPath } from '../lib/routes.js';
 import { PAGE_SEO, SITE_URL, DEFAULT_DESCRIPTION, pageTitle } from '../lib/seo.js';
 
 const root = new URL('../dist/', import.meta.url);
@@ -9,10 +10,37 @@ const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').repla
 const routes = Object.entries(PAGE_TO_PATH);
 assert.equal(routes.length, 23, 'Keep all 23 published URLs');
 const homeLinks = new Set();
+const content = JSON.parse(await readFile(new URL('../lib/experience-content.json', import.meta.url), 'utf8'));
+const search = query => content.locals.LesionesPage.lesiones.filter(item => matchesInjury(item, query)).map(item => item.page);
+assert.ok(search('me duele la rodilla').includes('condromalacia'));
+assert.ok(search('dolor de ESPINILLA').includes('periostitis'));
+assert.ok(search('codo de golfista').includes('epitrocleitis'));
+assert.deepEqual(search('muñeca'), []);
+assert.throws(() => pageToPath(null), /Ruta desconocida/);
+await access(new URL('cursors/kettlebell.svg', root));
+const sportGuides = new Map([
+  ['Tendinitis rotuliana', 'tendinitis'],
+  ['Pubalgia', 'pubalgia'],
+  ['Epitrocleítis (codo)', 'epitrocleitis'],
+  ['Epitrocleítis (codo de armbar)', 'epitrocleitis'],
+]);
 
 for (const [page, path] of routes) {
   const html = await read(path === '/' ? 'index.html' : `${path.slice(1)}.html`);
   assert.ok(!html.includes('\u0000') && !html.includes('\uFFFD'), `${path}: intact UTF-8 content`);
+  assert.equal((html.match(/<main\b/g) || []).length, 1, path + ': single main landmark');
+  assert.ok(html.includes('rel="icon" type="image/svg+xml" href="/cursors/kettlebell.svg"'));
+  const main = html.split('<main')[1].split('</main>')[0];
+  if (content.injury[page] || content.sports[page]) {
+    assert.ok(main.includes('href="' + PAGE_TO_PATH.fisioterapia + '#consulta"'), path + ': booking details in body');
+  }
+  if (content.sports[page]) {
+    const cards = main.split('class="rx-sport-injuries"')[1].split('</section>')[0];
+    const links = [...cards.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<h3>([^<]+)<\/h3>/g)];
+    const expected = content.sports[page].injuries.filter(i => sportGuides.has(i.name));
+    assert.deepEqual(links.map(m => [m[2], m[1]]), expected.map(i => [i.name, pageToPath(sportGuides.get(i.name))]), path + ': sport cards match their guides');
+    assert.equal((cards.match(/<h3>/g) || []).length, content.sports[page].injuries.length);
+  }
   const seo = PAGE_SEO[page];
   const title = pageTitle(page);
   assert.ok(html.includes(`<title>${escape(title)}</title>`), `${path}: intended page title`);
@@ -51,7 +79,7 @@ for (const [page, path] of routes) {
   assert.ok(!html.includes('/_next/') && !html.includes('__next_f'), `${path}: no Next runtime`);
   assert.ok(!html.includes('client="only"'), `${path}: must prerender content`);
   for (const match of html.matchAll(/href="(\/[^"#?]*)"/g)) {
-    if (match[1].startsWith('/_astro/')) continue; // Assets are checked for existence below.
+    if (match[1].startsWith('/_astro/') || match[1] === '/cursors/kettlebell.svg') continue; // Assets are checked for existence below.
     assert.ok(Object.values(PAGE_TO_PATH).includes(match[1]), `${path}: broken internal route ${match[1]}`);
     if (page === 'home') homeLinks.add(match[1]);
   }

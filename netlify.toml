@@ -16,3 +16,8 @@
   to = "https://germanmontenegro.fit/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/cursors/kettlebell.svg"
+  status = 301

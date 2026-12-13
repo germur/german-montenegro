@@ -6,7 +6,8 @@
 // La lista de rutas sale de lib/routes.js, la misma fuente que usa el sitio,
 // asi que no hay dos listas que mantener.
 
-import { readFile, writeFile } from "node:fs/promises";
+import { PAGE_TO_PATH } from "../lib/routes.js";
+import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -17,10 +18,7 @@ function escapar(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-const src = await readFile(join(RAIZ, "lib", "routes.js"), "utf8");
-const inicio = src.indexOf("PAGE_TO_PATH = {");
-const bloque = src.slice(inicio, src.indexOf("};", inicio));
-const paths = [...bloque.matchAll(/:\s*"(\/[^"]*)"/g)].map((m) => m[1]);
+const paths = Object.values(PAGE_TO_PATH);
 
 if (!paths.length) {
   throw new Error("gen-seo-files: no se encontro ninguna ruta en lib/routes.js");

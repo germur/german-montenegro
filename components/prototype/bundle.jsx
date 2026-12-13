@@ -239,13 +239,11 @@ function BodyMapSection({ onNavigate }) {
     },
     { id: 'gluteo-d',  label: 'Glúteo / Piramidal',  pos: [-0.22, 0.55, -0.35],
       injuries: [
-        { name: 'Síndrome piramidal',   page: 'ciatica', severity: 'Media' },
         { name: 'Ciática',              page: 'ciatica', severity: 'Media' },
       ]
     },
     { id: 'gluteo-i',  label: 'Glúteo / Piramidal',  pos: [0.22,  0.55, -0.35],
       injuries: [
-        { name: 'Síndrome piramidal',   page: 'ciatica', severity: 'Media' },
         { name: 'Ciática',              page: 'ciatica', severity: 'Media' },
       ]
     },
@@ -463,12 +461,13 @@ function BodyMapDetail({ zone, onNavigate, sevColor, onClose }) {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {zone.injuries.map((inj, i) => {
             const clickable = inj.page !== 'home';
+            const Row = clickable ? 'a' : 'div';
             return (
-              <button
+              <Row
                 key={i}
-                
-                disabled={!clickable}
+                {...(clickable ? navProps(inj.page, onNavigate) : {})}
                 style={{
+                  textDecoration: 'none',
                   display: 'grid',
                   gridTemplateColumns: '40px 1fr auto auto',
                   alignItems: 'center',
@@ -519,7 +518,7 @@ function BodyMapDetail({ zone, onNavigate, sevColor, onClose }) {
                       fontWeight: 600,
                       color: 'var(--gm-accent-ink, #80622D)',
                     }}>
-                      Ver protocolo →
+                      Ver guía →
                     </div>
                   )}
                 </div>
@@ -547,7 +546,7 @@ function BodyMapDetail({ zone, onNavigate, sevColor, onClose }) {
                 }}>
                   {clickable ? '→' : '·'}
                 </div>
-              </button>
+              </Row>
             );
           })}
         </div>

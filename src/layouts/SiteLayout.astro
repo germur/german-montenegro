@@ -15,6 +15,7 @@ const schemaJson = JSON.stringify(schema).replaceAll('<', '\\u003c');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/cursors/kettlebell.svg" />
     <meta name="description" content={description} />
     <meta name="keywords" content="fisioterapia deportiva Bogotá, fisioterapeuta deportivo Bogotá, lesiones deportivas, pubalgia, ciática, tendinitis, readaptación deportiva" />
     <meta name="author" content="Germán Montenegro" />
@@ -42,7 +43,7 @@ const schemaJson = JSON.stringify(schema).replaceAll('<', '\\u003c');
     </script>
   </head>
   <body>
-    <main><slot /></main>
+    <slot />
     <script is:inline>
       // Keep local reviews and deploy previews out of production reporting.
       if (['germanmontenegro.fit', 'www.germanmontenegro.fit'].includes(window.location.hostname)) {
