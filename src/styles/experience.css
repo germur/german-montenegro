@@ -149,7 +149,7 @@ html[data-theme=dark] .rx-alert-label{color:#f5ab96;}
 .rx-sport-story{display:grid;grid-template-columns:1fr .9fr;align-items:start;gap:3rem;}
 .rx-sport-story .rx-art{max-width:400px;justify-self:end;}
 .rx-sport-injuries{display:grid;gap:.85rem;}
-.rx-sport-injuries a{display:flex;align-items:center;gap:1.2rem;padding:1.5rem;border:1px solid var(--rx-line);border-radius:18px;text-decoration:none;background:var(--rx-card);color:var(--rx-ink);}
+.rx-sport-injuries > :is(a,article){display:flex;align-items:center;gap:1.2rem;padding:1.5rem;border:1px solid var(--rx-line);border-radius:18px;text-decoration:none;background:var(--rx-card);color:var(--rx-ink);}
 .rx-sport-injuries a:hover{border-color:#c9a55a;}
 .rx-sport-injuries div>span{font-size:.65rem;color:var(--rx-muted);}
 .rx-sport-injuries h3{font-size:1.1rem;margin-top:.4rem;}

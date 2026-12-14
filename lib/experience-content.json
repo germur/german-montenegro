@@ -1353,7 +1353,7 @@
       "kicker": "Articular · Bolsa sinovial",
       "heroTitle": "Bursitis",
       "heroSub": "sin cronificar.",
-      "heroDesc": "Inflamación de la bolsa sinovial que amortigua las articulaciones. <strong>Frecuente en hombro, cadera y rodilla.</strong> Se resuelve si se trata la causa, no solo la inflamación.",
+      "heroDesc": "¿Te molesta el hombro al moverlo o el codo al apoyarlo? Conoce cómo puede sentirse la bursitis según la zona y qué se revisa en una valoración.",
       "tldr": "Inflamación de la bursa, la bolsa que reduce fricción en la articulación,  por sobrecarga, presión o roce repetido. Hombro, cadera, rodilla y codo son las zonas típicas.",
       "recovery": "3 a 6 sem",
       "complexity": "Media",
@@ -1884,7 +1884,7 @@
       "kicker": "Tibia · Periostio",
       "heroTitle": "Periostitis",
       "heroSub": "antes de la fractura.",
-      "heroDesc": "Inflamación del periostio de la tibia, el clásico \"dolor de espinilla\" del corredor. <strong>Si se ignora, precede a la fractura por estrés.</strong> Distinguir una de otra es crítico.",
+      "heroDesc": "¿Te duele la parte interna de la espinilla al correr o saltar? Conoce cómo suele sentirse la periostitis tibial y qué se revisa en una valoración.",
       "tldr": "Inflamación del periostio (la membrana que recubre la tibia) por sobrecarga repetida de impacto. El \"shin splint\" del corredor. Dolor en la cara medial de la tibia que, si se ignora, puede progresar a fractura por estrés.",
       "recovery": "2 a 6 sem",
       "complexity": "Baja",
@@ -2286,13 +2286,13 @@
           "name": "Dolor lumbar",
           "gesture": "Peso muerto, sentadilla pesada",
           "freq": "Alta",
-          "page": "ciatica"
+          "page": null
         },
         {
           "name": "Tendinitis del manguito",
           "gesture": "Snatch, jerk, posición overhead",
           "freq": "Alta",
-          "page": "hombro"
+          "page": null
         },
         {
           "name": "Dolor de muñeca",
@@ -2443,13 +2443,13 @@
           "name": "Tendinitis del manguito",
           "gesture": "Snatch, muscle-up, HSPU",
           "freq": "Alta",
-          "page": "hombro"
+          "page": null
         },
         {
           "name": "Dolor lumbar",
           "gesture": "Deadlift, kettlebell swing",
           "freq": "Alta",
-          "page": "ciatica"
+          "page": null
         },
         {
           "name": "Dolor de muñeca",
@@ -2616,7 +2616,7 @@
           "name": "Lesiones de hombro",
           "gesture": "Kimura, americana, postear",
           "freq": "Alta",
-          "page": "hombro"
+          "page": null
         },
         {
           "name": "Cuello y trapecio",
@@ -2646,7 +2646,7 @@
           "name": "Cervicalgia por torsión",
           "gesture": "Escapes, inversiones",
           "freq": "Media",
-          "page": "ciatica"
+          "page": null
         }
       ],
       "causesTitle": "No es",
@@ -2789,13 +2789,13 @@
           "name": "Tendinitis del manguito",
           "gesture": "Jab y cross repetidos",
           "freq": "Alta",
-          "page": "hombro"
+          "page": null
         },
         {
           "name": "Cervicalgia",
           "gesture": "Encajar golpes, defensa",
           "freq": "Media",
-          "page": "ciatica"
+          "page": null
         },
         {
           "name": "Epitrocleítis (codo)",
@@ -2807,7 +2807,7 @@
           "name": "Dolor lumbar",
           "gesture": "Rotación de tronco en el golpeo",
           "freq": "Media",
-          "page": "ciatica"
+          "page": null
         }
       ],
       "causesTitle": "No es",
